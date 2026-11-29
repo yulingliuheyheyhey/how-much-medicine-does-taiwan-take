@@ -332,7 +332,7 @@ function renderReimbursement(){
   panel.innerHTML='<h3>'+escape(code+' '+name)+'｜藥品給付規定</h3>'+
     (sections.length?sections.map((num,i)=>{
       const doc=reimbursementDocs[num];
-      return '<a class="rule-link" target="_blank" rel="noopener" href="'+'/rules-download/'+num+'">'+escape(doc.name.replace(/\(.*?\)/g,''))+' · '+(doc.url.endsWith('.pdf')?'PDF':'DOCX')+' 下載</a>';
+      return '<a class="rule-link" target="_blank" rel="noopener" href="'+'https://nhi-drug-claims-atc.amy4628hello.chatgpt.site/rules-download/'+num+'">'+escape(doc.name.replace(/\(.*?\)/g,''))+' · '+(doc.url.endsWith('.pdf')?'PDF':'DOCX')+' 下載</a>';
     }).join(''):'<p>藥品對照檔未提供此分類的專屬給付章節，可查閱通則及完整章節目錄。</p>')+
     '<small>下載時即時取得健保署章節頁所列最新版。歷史申報年度請另核對當時規定。</small>'+
     '<a class="rules-source" target="_blank" rel="noopener" href="https://www.nhi.gov.tw/ch/cp-7593-ad2a9-3397-1.html">健保署完整章節目錄</a>';
