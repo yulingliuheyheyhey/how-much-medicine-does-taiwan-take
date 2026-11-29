@@ -258,6 +258,7 @@ function renderTrend(){
   renderReimbursement();
   const isAlluvial=trendLevel==='alluvial';
   get('alluvial').hidden=!isAlluvial;
+  get('trend-layout').hidden=isAlluvial;
   get('trend-plot').hidden=isAlluvial;
   get('trend-totals').hidden=isAlluvial;
   if(isAlluvial){
@@ -269,6 +270,12 @@ function renderTrend(){
   get('trend-title').textContent=labels[trendLevel]+'申報量趨勢';
   const annual=Object.keys(years).sort();
   const totals=annual.map(year=>years[year].reduce((sum,row)=>sum+row[6],0));
+  const growthNumber=new Intl.NumberFormat('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+  get('trend-growth-body').innerHTML=annual.map((year,i)=>{
+    const previous=totals[i-1], increase=i?totals[i]-previous:null;
+    return '<tr><th scope="row">'+year+' 年</th><td>'+growthNumber.format(totals[i]/1e8)+'</td><td>'+(increase===null?'—':(increase>=0?'+':'')+growthNumber.format(increase/1e8))+'</td><td class="growth-rate">'+(increase===null?'—':(increase>=0?'+':'')+growthNumber.format(increase/previous*100)+'%')+'</td></tr>';
+  }).join('');
+
   const series=new Map();
   if(trendLevel!=='sex')annual.forEach((year,index)=>{
     for(const item of group(trendLevel==='vendor'?vendorYears[year]:years[year],trendLevel)){
