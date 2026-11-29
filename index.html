@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健保藥品申報量｜ATC 分類</title>
+<link rel="stylesheet" href="style.css?v=intro-bold">
+<section id="intro" hidden aria-labelledby="intro-title">
+  <div class="intro-content">
+    <h1 id="intro-title">你知不知道，<br>台灣人有多會<span class="intro-emphasis">吃藥</span>？</h1>
+    <p class="intro-lead">一整年，全台灣的藥品申報量，究竟有多驚人？</p>
+    <button id="intro-reveal-total" class="intro-primary">揭曉全年申報總量</button>
+    <div id="intro-total" hidden aria-live="polite">
+      <p class="intro-number">約 <strong>216 億</strong></p>
+      <p class="intro-caption">114 年含包裹支付的醫令量合計<br><span id="intro-exact-total"></span></p>
+      <button id="intro-reveal-person" class="intro-primary">平均到每個人，會有多少？</button>
+    </div>
+    <div id="intro-person" hidden aria-live="polite">
+      <p class="intro-question">如果把這個量，平均攤到每一個人……</p>
+      <p class="intro-scale">一年，竟是<strong>近千顆</strong>的數量級！</p>
+      <p class="intro-note">這是申報數量的量級比喻。資料包含不同劑型與申報單位，不能直接視為每人實際吞服的藥錠數。</p>
+      <h2>你想知道台灣人都吃了哪些藥嗎？</h2>
+      <button id="intro-enter" class="intro-primary">點我看詳細申報量 →</button>
+    </div>
+    <div class="intro-bottom"><label><input id="intro-skip-next" type="checkbox"> 不再顯示</label><button id="intro-skip" class="intro-link">直接進入儀表板</button></div>
+    <p class="intro-source">資料來源　政府資料開放平臺－健保藥品申報量</p>
+  </div>
+</section>
+<main id="dashboard-main">
+<header><h1>健保藥品申報量</h1><label>費用年 <select id="year"><option value="111">111 年</option><option value="112">112 年</option><option value="113">113 年</option><option value="114" selected>114 年</option><option value="trend">111–114 年趨勢</option></select></label></header>
+<nav id="annual-views" class="views" aria-label="儀表板頁面"><button data-view="overview" aria-pressed="true">ATC 分類總覽</button><button data-view="compare" aria-pressed="false">男女比較</button><button data-view="atc-vendor" aria-pressed="false">ATC 3 碼 × 藥商</button><button data-view="vendor-atc" aria-pressed="false">藥商 × ATC 5 碼</button></nav>
+<div class="views" id="sex-views" role="group" aria-label="申報量檢視"><button data-sex="total" aria-pressed="true">全部申報量</button><button data-sex="male" aria-pressed="false">男性申報量</button><button data-sex="female" aria-pressed="false">女性申報量</button></div>
+<div class="summary" id="annual-summary"><p id="period">民國 114 年 1–12 月 · 含包裹支付的醫令量合計</p><button id="reset" hidden>清除篩選</button></div>
+
+<div class="dashboard" id="dashboard">
+<section class="panel pie-panel" id="pie-panel"><h2>解剖學主分類（ATC 1 碼）</h2><div class="pie-layout"><svg id="pie" viewBox="0 0 200 200" aria-label="ATC 第一碼圓餅圖"></svg><div><h3>ATC第一碼大分類名稱</h3><div id="legend"></div></div></div></section>
+<section class="panel tree-panel" id="tree-panel"><h2 id="tree-title">藥理／治療分類（ATC 3 碼）</h2><div id="tree" aria-label="ATC 前三碼樹狀圖"></div></section>
+<section class="panel bars-panel"><h2 id="bars-title">藥品次分類（ATC 5 碼）</h2><h3 id="bars-label">ATC前五碼英文名稱</h3><div id="bars" tabindex="0" aria-label="ATC 前五碼橫條圖，可捲動"></div><div id="axis"></div><p class="axis-title">含包裹支付的醫令量合計</p></section>
+</div>
+<section id="comparison" hidden><h2>各藥理／治療分類的男女申報量（ATC 3 碼）</h2><div class="comparison-list" id="comparison-list" tabindex="0" aria-label="依男性申報量遞減的比較圖"></div></section>
+<section id="trends" hidden>
+<div class="views" role="group" aria-label="趨勢分類層級">
+<button data-trend="pie" aria-pressed="true">ATC 1 碼</button><button data-trend="tree" aria-pressed="false">ATC 3 碼</button><button data-trend="bars" aria-pressed="false">ATC 5 碼</button><button data-trend="vendor" aria-pressed="false">藥商</button><button data-trend="sex" aria-pressed="false">性別</button><button data-trend="alluvial" aria-pressed="false">ATC 3 × 性別 × 藥商</button>
+</div>
+<h2 id="trend-title"></h2>
+<div class="trend-plot" id="trend-plot"><svg id="trend-chart" role="img" aria-labelledby="trend-title"></svg></div>
+<div id="trend-totals"></div>
+<div id="alluvial" hidden>
+  <div class="flow-controls"><label>ATC 3 碼 <select id="flow-atc"></select></label><label>藥商 <select id="flow-vendor"></select></label><span><i class="flow-key male"></i> 男性　<i class="flow-key female"></i> 女性</span></div>
+  <p class="flow-note">總覽個別顯示前 12 個 ATC 分類與前 16 家藥商，其餘合併。可用選單查看個別分類或藥商。</p>
+  <div class="flow-plot"><svg id="flow-chart" viewBox="0 0 1060 715" role="img" aria-label="ATC 3 碼、性別與藥商沖積圖"></svg></div>
+  <p id="flow-total" aria-live="polite"></p>
+</div>
+</section>
+<footer>資料來源 <a href="https://data.gov.tw/dataset/22131" target="_blank" rel="noopener">政府資料開放平臺－健保藥品申報量</a> · 衛生福利部中央健康保險署</footer>
+<aside id="reimbursement" hidden aria-live="polite"></aside>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="data.js?v=111-114"></script><script src="vendor-data.js?v=111-114"></script><script src="sex-data.js?v=111-114"></script><script src="alluvial-data.js?v=1"></script><script src="alluvial.js?v=1"></script><script src="rules-data.js?v=1"></script><script src="dashboard.js?v=rules-live"></script>
+<script src="intro.js?v=1"></script>
+</html>
