@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>健保藥品申報量｜ATC 分類</title>
-<link rel="stylesheet" href="style.css?v=intro-bold">
+<link rel="stylesheet" href="style.css?v=trend-growth">
 <section id="intro" hidden aria-labelledby="intro-title">
   <div class="intro-content">
     <h1 id="intro-title">你知不知道，<br>台灣人有多會<span class="intro-emphasis">吃藥</span>？</h1>
@@ -42,7 +42,10 @@
 <button data-trend="pie" aria-pressed="true">ATC 1 碼</button><button data-trend="tree" aria-pressed="false">ATC 3 碼</button><button data-trend="bars" aria-pressed="false">ATC 5 碼</button><button data-trend="vendor" aria-pressed="false">藥商</button><button data-trend="sex" aria-pressed="false">性別</button><button data-trend="alluvial" aria-pressed="false">ATC 3 × 性別 × 藥商</button>
 </div>
 <h2 id="trend-title"></h2>
+<div class="trend-layout" id="trend-layout">
 <div class="trend-plot" id="trend-plot"><svg id="trend-chart" role="img" aria-labelledby="trend-title"></svg></div>
+<aside class="trend-growth" aria-labelledby="growth-title"><h3 id="growth-title">各年總申報量與增幅</h3><p>含包裹支付的醫令量合計</p><div class="growth-scroll"><table><thead><tr><th scope="col">年度</th><th scope="col">總量（億）</th><th scope="col">增加（億）</th><th scope="col">年增率</th></tr></thead><tbody id="trend-growth-body"></tbody></table></div><small>以未四捨五入的年度總量計算；111 年為比較基準。</small></aside>
+</div>
 <div id="trend-totals"></div>
 <div id="alluvial" hidden>
   <div class="flow-controls"><label>ATC 3 碼 <select id="flow-atc"></select></label><label>藥商 <select id="flow-vendor"></select></label><span><i class="flow-key male"></i> 男性　<i class="flow-key female"></i> 女性</span></div>
@@ -55,6 +58,6 @@
 <aside id="reimbursement" hidden aria-live="polite"></aside>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<script src="data.js?v=111-114"></script><script src="vendor-data.js?v=111-114"></script><script src="sex-data.js?v=111-114"></script><script src="alluvial-data.js?v=1"></script><script src="alluvial.js?v=1"></script><script src="rules-data.js?v=1"></script><script src="dashboard.js?v=rules-live"></script>
+<script src="data.js?v=111-114"></script><script src="vendor-data.js?v=111-114"></script><script src="sex-data.js?v=111-114"></script><script src="alluvial-data.js?v=1"></script><script src="alluvial.js?v=1"></script><script src="rules-data.js?v=1"></script><script src="dashboard.js?v=trend-growth"></script>
 <script src="intro.js?v=1"></script>
 </html>
