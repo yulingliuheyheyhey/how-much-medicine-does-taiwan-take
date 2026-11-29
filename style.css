@@ -90,3 +90,18 @@
 .intro-number strong{font-size:clamp(66px,11vw,120px)}
 .intro-scale{font-weight:600}
 #intro h2{color:#254e74;font-weight:800}
+
+/* Annual trend growth summary */
+.trend-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.trend-layout .trend-plot{min-width:0}
+.trend-growth{margin-top:26px;padding:18px 14px;background:#f6f9fa;border-top:3px solid #4e769e;min-width:0}
+.trend-growth h3{font-size:18px;font-weight:700;color:#254e74;margin-bottom:6px}
+.trend-growth p{font-size:14px;color:#59636b;margin-bottom:16px}
+.growth-scroll{overflow-x:auto}
+.trend-growth table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trend-growth th,.trend-growth td{padding:12px 5px;text-align:right;border-bottom:1px solid #dce3e6}
+.trend-growth th:first-child{text-align:left}
+.trend-growth thead th{font-weight:500;color:#53636d}
+.trend-growth .growth-rate{font-weight:700;color:#ad5d46}
+.trend-growth small{display:block;margin-top:14px;font-size:13px;line-height:1.7;color:#647178}
+@media(max-width:1050px){.trend-layout{grid-template-columns:minmax(0,1fr)}.trend-growth{margin-top:0;max-width:none}.trend-growth table{font-size:16px}}
