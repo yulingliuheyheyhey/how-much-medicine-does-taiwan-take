@@ -2,7 +2,7 @@
 
 111–114 年臺灣健保藥品申報量互動儀表板。
 
-[開啟網站](https://nhi-drug-claims-atc.amy4628hello.chatgpt.site)
+[開啟網站](https://yulingliuheyheyhey.github.io/how-much-medicine-does-taiwan-take/)
 
 ## 內容
 
