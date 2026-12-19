@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>健保藥品申報量｜ATC 分類</title>
-<link rel="stylesheet" href="style.css?v=trend-growth">
+<link rel="stylesheet" href="style.css?v=intro-daily">
 <section id="intro" hidden aria-labelledby="intro-title">
   <div class="intro-content">
     <h1 id="intro-title">你知不知道，<br>台灣人有多會<span class="intro-emphasis">吃藥</span>？</h1>
@@ -18,8 +18,14 @@
       <p class="intro-question">如果把這個量，平均攤到每一個人……</p>
       <p class="intro-scale">一年，竟是<strong>近千顆</strong>的數量級！</p>
       <p class="intro-note">這是申報數量的量級比喻。資料包含不同劑型與申報單位，不能直接視為每人實際吞服的藥錠數。</p>
-      <h2>你想知道台灣人都吃了哪些藥嗎？</h2>
-      <button id="intro-enter" class="intro-primary">點我看詳細申報量 →</button>
+      <button id="intro-reveal-daily" class="intro-primary" aria-controls="intro-daily" aria-expanded="false">那平均每天呢？</button>
+      <div id="intro-daily" hidden aria-live="polite">
+        <p class="intro-question">把一年近千顆的量級，換成每一天……</p>
+        <p class="intro-daily-number"><span>平均每人每天</span><span class="intro-daily-value">約 <strong>3</strong> 顆</span></p>
+        <p class="intro-note">以「每年近千顆」除以 365 天，粗略取整呈現。這是申報量的換算比喻，並非每人每天實際服用的藥錠數。</p>
+        <h2>你想知道台灣人都吃了哪些藥嗎？</h2>
+        <button id="intro-enter" class="intro-primary">點我看詳細申報量 →</button>
+      </div>
     </div>
     <div class="intro-bottom"><label><input id="intro-skip-next" type="checkbox"> 不再顯示</label><button id="intro-skip" class="intro-link">直接進入儀表板</button></div>
     <p class="intro-source">資料來源　政府資料開放平臺－健保藥品申報量</p>
@@ -59,5 +65,5 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script src="data.js?v=111-114"></script><script src="vendor-data.js?v=111-114"></script><script src="sex-data.js?v=111-114"></script><script src="alluvial-data.js?v=1"></script><script src="alluvial.js?v=1"></script><script src="rules-data.js?v=1"></script><script src="dashboard.js?v=trend-growth"></script>
-<script src="intro.js?v=1"></script>
+<script src="intro.js?v=daily"></script>
 </html>
