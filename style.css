@@ -105,3 +105,11 @@
 .trend-growth .growth-rate{font-weight:700;color:#ad5d46}
 .trend-growth small{display:block;margin-top:14px;font-size:13px;line-height:1.7;color:#647178}
 @media(max-width:1050px){.trend-layout{grid-template-columns:minmax(0,1fr)}.trend-growth{margin-top:0;max-width:none}.trend-growth table{font-size:16px}}
+
+/* Daily claims quantity reveal */
+#intro-daily{padding-top:22px}
+.intro-daily-number{margin:12px 0 18px;line-height:1.1}
+.intro-daily-number>span{display:block}
+.intro-daily-number>span:first-child{font-size:clamp(24px,4vw,38px);font-weight:700;color:#254e74;margin-bottom:12px}
+.intro-daily-value{font-size:clamp(32px,6vw,58px);font-weight:800;color:#254e74}
+.intro-daily-value strong{font-size:clamp(100px,18vw,180px);font-weight:900;color:#b64f37;letter-spacing:-.05em}
