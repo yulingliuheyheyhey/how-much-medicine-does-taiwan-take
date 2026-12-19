@@ -30,6 +30,7 @@
     button.addEventListener('click',()=>{
       const target=document.getElementById(targetId);
       button.hidden=true;
+      button.setAttribute('aria-expanded','true');
       target.hidden=false;
       target.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
@@ -38,4 +39,5 @@
     new Intl.NumberFormat('zh-TW',{maximumFractionDigits:1}).format(years['114'].reduce((sum,row)=>sum+row[6],0));
   reveal('intro-reveal-total','intro-total');
   reveal('intro-reveal-person','intro-person');
+  reveal('intro-reveal-daily','intro-daily');
 })();
